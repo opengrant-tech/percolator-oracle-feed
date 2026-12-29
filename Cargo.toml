@@ -1,0 +1,22 @@
+[package]
+name = "percolator-oracle-feed"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+
+[dependencies]
+solana-account-info = "3"
+solana-program-entrypoint = "3"
+solana-program-error = "3"
+solana-pubkey = "4"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
